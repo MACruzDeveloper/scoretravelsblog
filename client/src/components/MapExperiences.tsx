@@ -1,9 +1,10 @@
+import { useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet'
 import { MdStar, MdStarBorder, MdStarHalf } from 'react-icons/md'
 import MapScrollGuard from './MapScrollGuard'
 import { useMapExperiences } from '../hooks/useExperienceHooks'
-import { getIconForContinent, MAP_TILE_LAYER } from '@utils/mapThemes'
+import { getIconForContinent, MAP_TILE_LAYER, OSM_STANDARD_LAYER } from '@utils/mapThemes'
 import type { MapExperience } from '@/api/experiences'
 import { coverOf, placeLabel } from '@/utils/experience'
 import { URL } from '../config'
@@ -35,8 +36,21 @@ const ExperiencePopup = ({ experience }: { experience: MapExperience }) => {
   </div>
 }
 
+// Failed tiles before giving up on the main layer: one can be a network hiccup
+const TILE_ERRORS_BEFORE_FALLBACK = 3
+
 const MapExperiences = () => {
   const { mapExperiences } = useMapExperiences()
+  const [tileLayer, setTileLayer] = useState(MAP_TILE_LAYER)
+  const tileErrors = useRef(0)
+
+  // When the main tiles keep failing (e.g. an expired CARTO key), switch to OpenStreetMap so the
+  // map is never left blank. The fallback itself is not replaced
+  const onTileError = () => {
+    if (tileLayer === OSM_STANDARD_LAYER) return
+    tileErrors.current += 1
+    if (tileErrors.current === TILE_ERRORS_BEFORE_FALLBACK) setTileLayer(OSM_STANDARD_LAYER)
+  }
 
   return (
     <div className="map">
@@ -52,11 +66,13 @@ const MapExperiences = () => {
         worldCopyJump={true}
       >
         <TileLayer
-          attribution={MAP_TILE_LAYER.attribution}
-          url={MAP_TILE_LAYER.url}
-          subdomains={MAP_TILE_LAYER.subdomains}
-          maxZoom={MAP_TILE_LAYER.maxZoom}
-          errorTileUrl="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          // A new key remounts the layer, so the attribution changes with the tiles
+          key={tileLayer.url}
+          attribution={tileLayer.attribution}
+          url={tileLayer.url}
+          subdomains={tileLayer.subdomains}
+          maxZoom={tileLayer.maxZoom}
+          eventHandlers={{ tileerror: onTileError }}
         />
         <MapScrollGuard />
         {mapExperiences

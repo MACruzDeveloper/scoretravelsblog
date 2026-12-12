@@ -68,8 +68,9 @@ const CARTO_LIGHT_LAYER = {
   maxZoom: 20,
 }
 
-// Fallback without key so the map never shows CARTO's "API key required" tiles
-const OSM_STANDARD_LAYER = {
+// Fallback without key so the map never shows CARTO's "API key required" tiles. Also used when
+// CARTO tiles fail to load (a key that is expired or not allowed for this domain answers 403)
+export const OSM_STANDARD_LAYER = {
   url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
   attribution:
     '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
