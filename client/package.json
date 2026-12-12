@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --open",
+    "prerundev": "docker compose -f ../docker-compose.yml up -d --wait",
     "rundev": "concurrently --names api,web \"npm --prefix ../server run dev\" \"wait-on --timeout 60000 http-get://localhost:3040/api/health && vite\"",
     "build": "tsc && vite build",
     "lint": "eslint src e2e playwright.config.ts --report-unused-disable-directives --max-warnings 0",

@@ -84,10 +84,9 @@ cd ../client && npm install
 cp server/.env.template server/.env      # como mínimo ATLAS_URL y JWT_SECRET
 cp client/.env.example client/.env.local # opcional: VITE_CARTO_API_KEY
 
-# 3. Levantar la base de datos de desarrollo (en server/.env: ATLAS_URL=mongodb://localhost:27017/project)
-docker compose up -d
-
-# 4. Arrancar cliente y servidor a la vez (desde client/)
+# 3. Arrancar cliente y servidor a la vez (desde client/, con Docker Desktop abierto).
+#    Antes levanta la base de datos de desarrollo con docker compose y espera a que esté lista
+#    (en server/.env: ATLAS_URL=mongodb://localhost:27017/project)
 npm run rundev
 ```
 
