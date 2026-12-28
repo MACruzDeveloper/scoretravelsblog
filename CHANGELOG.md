@@ -1,6 +1,6 @@
 # Changelog
 
-Cambios de seguridad e infraestructura que empezaron como limitaciones conocidas: qué fallaba y cómo se resolvió. Las que siguen abiertas están en [Limitaciones conocidas](README.md#limitaciones-conocidas).
+Cambios de seguridad e infraestructura que empezaron como limitaciones conocidas: qué fallaba y cómo se resolvió.
 
 ## 2026-11
 
@@ -19,11 +19,6 @@ Cambios de seguridad e infraestructura que empezaron como limitaciones conocidas
 
 - **Problema:** las sesiones son JWT de 1 día con el rol dentro. Cambiar la contraseña, bajar de rol o borrar un usuario no afectaba a una sesión ya abierta.
 - **Solución:** cada petición con sesión consulta al usuario. Si ya no existe, o cambió la contraseña después de iniciar la sesión, se rechaza, y el rol se lee de la base de datos.
-
-### Credencial de la base de datos
-
-- **Problema:** la app conectaba con un usuario `atlasAdmin`, con Atlas abierto a `0.0.0.0/0`. Una credencial filtrada daba control de toda la cuenta.
-- **Solución:** usuario dedicado con `readWrite` solo sobre la base de la app.
 
 ### Copia de seguridad de las imágenes
 
