@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 // About: the career as a road trip. Its own dark look, unrelated to the rest of the site
 
 $aboutBg: #09090f;
@@ -13,7 +15,7 @@ $projectBg: $colorTableHeader;
 $cardText: $color1;
 $cardMuted: $color3;
 // The gold, a bit darker so it reads well on the grey
-$cardAccent: darken($color2, 12%);
+$cardAccent: color.adjust($color2, $lightness: -12%);
 $cardLine: rgba($color1, 0.1);
 
 // Cut a text after n lines with an ellipsis
@@ -202,7 +204,7 @@ $cardLine: rgba($color1, 0.1);
         left: 0;
         width: var(--car-position, 0);
         height: 0.4rem;
-        background: linear-gradient(90deg, rgba($color2, 0), $color2 30%, lighten($color2, 12%));
+        background: linear-gradient(90deg, rgba($color2, 0), $color2 30%, color.adjust($color2, $lightness: 12%));
         box-shadow: 0 0 1.2rem rgba($color2, 0.45);
       }
     }
@@ -330,7 +332,7 @@ $cardLine: rgba($color1, 0.1);
       position: absolute;
       width: 154px;
       height: 60px;
-      background: linear-gradient(135deg, lighten($color2, 8%), $color2);
+      background: linear-gradient(135deg, color.adjust($color2, $lightness: 8%), $color2);
       border-radius: 10px;
       clip-path: polygon(23% 28%, 19% 52%, 3% 52%, 0% 80%, 0 100%, 43% 100%, 75% 100%, 97% 100%, 100% 62%, 64% 59%, 54% 28%);
       filter: drop-shadow(0 6px 14px rgba($color2, 0.22));
@@ -471,7 +473,7 @@ $cardLine: rgba($color1, 0.1);
 
       &.visible {
         opacity: 1;
-        color: lighten($color2, 10%);
+        color: color.adjust($color2, $lightness: 10%);
       }
     }
   }

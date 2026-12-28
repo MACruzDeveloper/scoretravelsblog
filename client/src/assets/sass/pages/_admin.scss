@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 // admin pages
 .admin {
   min-height: 40rem;
@@ -491,12 +493,12 @@
 
   &.status_published {
     background-color: rgba($colorGreen, .15);
-    color: darken($colorGreen, 10%);
+    color: color.adjust($colorGreen, $lightness: -10%);
   }
 
   &.status_pending {
     background-color: rgba($color2, .15);
-    color: darken($color2, 10%);
+    color: color.adjust($color2, $lightness: -10%);
   }
 
   &.status_rejected {
