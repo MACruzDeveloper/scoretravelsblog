@@ -29,8 +29,9 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        // TODO: migrate @import and global functions to @use (Sass 3 removes them)
-        silenceDeprecations: ['import', 'global-builtin', 'color-functions'],
+        // TODO: migrate @import and global functions to @use (Sass 3 removes them). Color functions
+        // are not silenced: Sass 2 leaves darken()/lighten() as invalid CSS instead of failing
+        silenceDeprecations: ['import', 'global-builtin'],
       },
     },
   },
