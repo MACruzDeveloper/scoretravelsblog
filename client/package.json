@@ -17,7 +17,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@hookform/resolvers": "^7.0.29",
+    "@hookform/resolvers": "^7.1.1",
     "dompurify": "^3.5.2",
     "i18next": "^27.2.17",
     "leaflet": "^1.9.4",
@@ -52,7 +52,7 @@
     "sass": "^2.3.0",
     "terser": "^5.51.4",
     "typescript": "~5.9",
-    "typescript-eslint": "^8.77.0",
+    "typescript-eslint": "^8.79.0",
     "vite": "^8.4.6",
     "vitest": "^5.1.2",
     "wait-on": "^9.5.1"
